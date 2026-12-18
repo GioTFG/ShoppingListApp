@@ -23,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import com.example.shoppinglist_app.ui.theme.ShoppingListAppTheme
 import com.example.shoppinglist_app.ui.theme.Typography
 
+//TODO: LoginViewModel, capire come gestire database utenti
+
 @Composable
 fun LoginScreen(
     modifier: Modifier = Modifier,
