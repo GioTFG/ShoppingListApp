@@ -28,9 +28,9 @@ import com.example.shoppinglist_app.ui.theme.Typography
 @Composable
 fun LoginScreen(
     modifier: Modifier = Modifier,
-    onLoginClick: (username: String, password: String) -> Unit,
-    onLoginError: (e: Exception) -> Unit,
-    onRegisterClick: () -> Unit,
+    onLoginClick: (username: String, password: String) -> Unit = { _, _ -> },
+    onLoginError: (e: Exception) -> Unit = { _ -> },
+    onRegisterClick: () -> Unit = {},
 ) {
     Column(
         modifier = modifier,

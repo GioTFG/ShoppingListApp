@@ -1,0 +1,89 @@
+package com.example.shoppinglist_app
+
+import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.example.shoppinglist_app.ui.theme.ShoppingListAppTheme
+import com.example.shoppinglist_app.ui.theme.Typography
+
+data class IconButtonInfo(
+    @param:DrawableRes val resId: Int, // Ho aggiunto param come consigliato dal warning del
+    // compilatore, dato che segnalava possibili modifiche
+    // al comportamento dell'annotazione in futuro.
+    // https://developer.android.com/reference/kotlin/androidx/annotation/package-summary
+    val onClick: (() -> Unit)? = null,
+    val contentDescription: String? = null,
+)
+
+@Composable
+fun TopBar(
+    modifier: Modifier = Modifier,
+    leftButton: IconButtonInfo? = null,
+    text: String? = null,
+    rightButton: IconButtonInfo? = null
+) {
+    Row(
+        modifier = modifier
+            .background(MaterialTheme.colorScheme.tertiaryContainer)
+            .padding(10.dp, 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        if (leftButton != null) {
+            IconButton(onClick = leftButton.onClick ?: {}) {
+                Icon(
+                    painter = painterResource(leftButton.resId),
+                    contentDescription = leftButton.contentDescription,
+                )
+            }
+        }
+
+        if (text != null) {
+            Text(text, style = Typography.headlineSmall, fontWeight = FontWeight.Bold)
+        }
+
+        if (rightButton != null) {
+            IconButton(onClick = rightButton.onClick ?: {}) {
+                Icon(
+                    painter = painterResource(rightButton.resId),
+                    contentDescription = rightButton.contentDescription,
+                )
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun TopBarPreview() {
+    ShoppingListAppTheme() {
+        TopBar(
+            Modifier.fillMaxWidth(),
+            IconButtonInfo(
+                R.drawable.back_icon, {}, "blabla"
+            ),
+            "Prova",
+            IconButtonInfo(
+                R.drawable.ic_launcher_foreground, {}, "ciao"
+            )
+        )
+    }
+}

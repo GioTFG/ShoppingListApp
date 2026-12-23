@@ -9,12 +9,17 @@ gli account degli utenti, attraverso l'API definita in LoginAPI.py
 
 import sqlite3
 
-connection = sqlite3.connect("users.db")
-cursor = connection.cursor()
+def initDB():
+    connection = sqlite3.connect("users.db")
+    cursor = connection.cursor()
 
-cursor.execute("CREATE TABLE IF NOT EXISTS users("
-               "email STRING PRIMARY KEY "
-               "password STRING "
-               "name STRING "
-               ""       #TODO: Vedi alti parametri da inserire per gli utenti in fasi avanzate
-               ")")
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS UserCredentials(
+        
+    """)
+
+def main():
+    pass
+
+if __name__ == "__main__":
+    main()

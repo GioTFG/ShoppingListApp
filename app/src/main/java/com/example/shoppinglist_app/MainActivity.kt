@@ -33,12 +33,15 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun ShoppingApp(modifier: Modifier = Modifier) {
-    LoginScreen(
-        modifier = modifier,
-        onLoginClick = { _, _ -> },
-        onLoginError = { _ -> },
-        onRegisterClick = {},
-    )
+//    LoginScreen(
+//        modifier = modifier,
+//        onLoginClick = { _, _ -> },
+//        onLoginError = { _ -> },
+//        onRegisterClick = {},
+//    )
+
+    //TODO: Parte per testare la UI senza la logica. Poi da togliere.
+    LoginScreen(modifier = modifier)
 }
 
 @Preview(showBackground = true)
