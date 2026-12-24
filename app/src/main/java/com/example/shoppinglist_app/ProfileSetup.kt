@@ -2,11 +2,14 @@ package com.example.shoppinglist_app
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -60,7 +63,21 @@ fun ProfileSetupScreen(
         ) {
             Text("Setup your profile", style = Typography.displaySmall)
             Spacer(Modifier.size(24.dp))
-
+            OutlinedTextField(
+                nameState, label = { Text("Name") }, lineLimits = TextFieldLineLimits.SingleLine,
+                modifier = Modifier.fillMaxWidth(0.75f)
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(0.75f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                NumberField(
+                    modifier = Modifier.fillMaxWidth(),
+                    label = "Age", validCondition = { num -> num in 14..100}
+                )
+                //TODO: Vedi dropdown menu per gli enums
+            }
         }
     }
 }

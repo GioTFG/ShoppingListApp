@@ -12,8 +12,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -84,6 +90,48 @@ fun TopBarPreview() {
             IconButtonInfo(
                 R.drawable.ic_launcher_foreground, {}, "ciao"
             )
+        )
+    }
+}
+
+
+// Composable che è l'equivalente per gli Int di quello che è il classico TextField per le stringhe
+// Ho cercato la documentazione ma non ho trovato nulla di built-in, solo cose custom.
+// Quindi faccio la mia cosa custom.
+@Composable
+fun NumberField(
+    modifier: Modifier = Modifier,
+    validCondition: (Int) -> Boolean = { _ -> true },
+    label: String? = null
+
+) {
+    var fieldString by rememberSaveable { mutableStateOf("") }
+    val fieldInt = fieldString.toIntOrNull()
+
+    OutlinedTextField(
+        modifier = modifier,
+        value = fieldString,
+        onValueChange = { input ->
+            if (input.all { it.isDigit() }) fieldString = input
+        },
+        label = if (label != null) {
+            { Text(label) }
+        } else null,
+        isError = fieldString.isNotEmpty() && !(fieldInt?.let(validCondition) ?: false),
+            // https://kotlinlang.org/docs/scope-functions.html#let
+            // Per usare ?. e ?:
+
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+fun NumberFieldPreview() {
+    ShoppingListAppTheme {
+        NumberField(
+            modifier = Modifier.fillMaxWidth(),
+            label = "Prova",
+            validCondition = { num -> num in 14..100 }
         )
     }
 }
