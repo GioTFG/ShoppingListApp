@@ -66,7 +66,7 @@ fun ProfileSetupScreen(
     var ageInput: Int? by rememberSaveable { mutableStateOf(null) }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var chosenActivityLevel: ActivityLevel? by rememberSaveable { mutableStateOf(null) }
-    var chosenGender: String? by rememberSaveable { mutableStateOf(null) }
+    var chosenGender: Char? by rememberSaveable { mutableStateOf(null) }
     var heightInput: Int? by rememberSaveable { mutableStateOf(null) }
     var weightInput: Int? by rememberSaveable { mutableStateOf(null) }
     var budgetInput: String by rememberSaveable { mutableStateOf("") }
@@ -117,15 +117,15 @@ fun ProfileSetupScreen(
                         modifier = Modifier
                             .weight(1f)
                             .selectable(
-                                selected = chosenGender == "F",
-                                onClick = { chosenGender = "F" },
+                                selected = chosenGender == 'F',
+                                onClick = { chosenGender = 'F' },
                                 role = Role.RadioButton,
                             ),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center,
                     ) {
                         RadioButton(
-                            selected = chosenGender == "F",
+                            selected = chosenGender == 'F',
                             onClick = null,
                         )
                         Text("F", style = Typography.titleLarge)
@@ -134,15 +134,15 @@ fun ProfileSetupScreen(
                         modifier = Modifier
                             .weight(1f)
                             .selectable(
-                                selected = chosenGender == "M",
-                                onClick = { chosenGender = "M" },
+                                selected = chosenGender == 'M',
+                                onClick = { chosenGender = 'M' },
                                 role = Role.RadioButton,
                             ),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center,
                     ) {
                         RadioButton(
-                            selected = chosenGender == "M",
+                            selected = chosenGender == 'M',
                             onClick = null,
                         )
                         Text("M", style = Typography.titleLarge)
@@ -231,6 +231,53 @@ fun ProfileSetupScreen(
                 )
                 Spacer(Modifier.weight(1f))
                 Text("€", style = Typography.headlineMedium, modifier = Modifier.weight(2f))
+            }
+            Spacer(Modifier.size(24.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(0.75f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Button(
+                    onClick = {
+                        nameState.edit { replace(0, length, "") }
+                        ageInput = null //TODO: Fixare i NumberField per farli resettare
+                        chosenGender = null
+                        heightInput = null
+                        weightInput = null
+                        chosenActivityLevel = null
+                        budgetInput = ""
+                    },
+                    modifier = Modifier.weight(1f)
+                ) { Text("Reset") }
+                Spacer(Modifier.weight(0.2f))
+                Button(
+                    onClick = {
+                        onConfirmClick(
+                            ProfileInfo(
+                                name = nameState.text.toString(),
+                                age = ageInput!!, // Garantito dall'enabled
+                                gender = chosenGender!!,
+                                height = heightInput!!,
+                                weight = weightInput!!,
+                                activityLevel = chosenActivityLevel!!,
+                                budget = (budgetInput.toBigDecimal() * 100.toBigDecimal()).intValueExact()
+                            )
+                        )
+                    },
+                    enabled = nameState.text.isNotEmpty()
+                            && ageInput != null && ageInput in 14..100
+                            && chosenGender != null
+                            && heightInput != null && heightInput in 120..230
+                            && weightInput != null && weightInput in 30..250
+                            && chosenActivityLevel != null
+                            && budgetInput.isNotEmpty()
+                            && budgetInput.replace(',', '.')
+                        .matches(Regex("\\d+(\\.\\d{1,2})?")),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text("Confirm")
+                }
             }
         }
     }
