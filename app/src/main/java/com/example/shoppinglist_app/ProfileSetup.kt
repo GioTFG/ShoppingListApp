@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
@@ -29,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.shoppinglist_app.ui.theme.ShoppingListAppTheme
@@ -58,6 +60,8 @@ fun ProfileSetupScreen(
     onConfirmClick: (info: ProfileInfo) -> Unit = { _ -> },
     onBack: () -> Unit = {},
 ) {
+    //TODO: Prendi valore iniziale da parametri perché se il profilo è in modifica vanno
+    // auto-inseriti i valori correnti
     val nameState = rememberTextFieldState()
     var ageInput: Int? by rememberSaveable { mutableStateOf(null) }
     var expanded by rememberSaveable { mutableStateOf(false) }
@@ -65,6 +69,7 @@ fun ProfileSetupScreen(
     var chosenGender: String? by rememberSaveable { mutableStateOf(null) }
     var heightInput: Int? by rememberSaveable { mutableStateOf(null) }
     var weightInput: Int? by rememberSaveable { mutableStateOf(null) }
+    var budgetInput: String by rememberSaveable { mutableStateOf("") }
 
     Column(
         modifier = modifier,
@@ -154,7 +159,9 @@ fun ProfileSetupScreen(
                     onValueChange = { num ->
                         heightInput = num
                     },
-                    modifier = Modifier.weight(1f).padding(end = 10.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 10.dp),
                     validCondition = { num -> num in 120..230 },
                     label = "Height",
                 )
@@ -162,7 +169,9 @@ fun ProfileSetupScreen(
                     onValueChange = { num ->
                         weightInput = num
                     },
-                    modifier = Modifier.weight(1f).padding(start = 10.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(start = 10.dp),
                     validCondition = { num -> num in 30..250 },
                     label = "Weight",
                 )
@@ -203,8 +212,26 @@ fun ProfileSetupScreen(
                     }
                 }
             }
-
-
+            Spacer(Modifier.size(12.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(0.75f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                OutlinedTextField(
+                    value = budgetInput,
+                    onValueChange = { budgetInput = it },
+                    label = { Text("Budget") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                    singleLine = true,
+                    modifier = Modifier.weight(18f),
+                    isError = budgetInput.isNotEmpty() && !budgetInput
+                        .replace(',', '.')
+                        .matches(Regex("\\d+(\\.\\d{1,2})?"))
+                )
+                Spacer(Modifier.weight(1f))
+                Text("€", style = Typography.headlineMedium, modifier = Modifier.weight(2f))
+            }
         }
     }
 }
