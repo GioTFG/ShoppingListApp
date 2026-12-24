@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
@@ -16,6 +18,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.shoppinglist_app.ui.theme.ShoppingListAppTheme
@@ -57,7 +61,7 @@ fun ProfileSetupScreen(
     val nameState = rememberTextFieldState()
     var expanded by rememberSaveable { mutableStateOf(false) }
     var chosenActivityLevel: ActivityLevel? by rememberSaveable { mutableStateOf(null) }
-    //TODO: Vedere come gestire user input per i vari tipi di dato
+    var chosenGender: String? by rememberSaveable { mutableStateOf(null) }
 
     Column(
         modifier = modifier,
@@ -89,7 +93,43 @@ fun ProfileSetupScreen(
                     modifier = Modifier.weight(1f),
                     label = "Age", validCondition = { num -> num in 14..100 }
                 )
-                //TODO: Vedi dropdown menu per gli enums
+                Row( // Layout ispirato da https://developer.android.com/develop/ui/compose/components/radio-button?hl=en#create-basic
+                    modifier = Modifier.weight(2f).selectableGroup().padding(horizontal = 20.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    Text("Sex:", style = Typography.headlineSmall)
+                    Row(
+                        modifier = Modifier.weight(1f).selectable(
+                            selected = chosenGender == "F",
+                            onClick = { chosenGender = "F" },
+                            role = Role.RadioButton,
+                        ),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                    ) {
+                        RadioButton(
+                            selected = chosenGender == "F",
+                            onClick = null,
+                        )
+                        Text("F", style = Typography.titleLarge)
+                    }
+                    Row(
+                        modifier = Modifier.weight(1f).selectable(
+                            selected = chosenGender == "M",
+                            onClick = { chosenGender = "M" },
+                            role = Role.RadioButton,
+                        ),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                    ) {
+                        RadioButton(
+                            selected = chosenGender == "M",
+                            onClick = null,
+                        )
+                        Text("M", style = Typography.titleLarge)
+                    }
+                }
             }
             Spacer(Modifier.size(12.dp))
             Box(
@@ -113,7 +153,6 @@ fun ProfileSetupScreen(
                 DropdownMenu(
                     expanded = expanded,
                     onDismissRequest = { expanded = false },
-//                    modifier = Modifier.fillMaxWidth(0.75f),
                 ) {
                     ActivityLevel.entries.forEach {
                         DropdownMenuItem(
