@@ -1,19 +1,30 @@
 package com.example.shoppinglist_app
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.shoppinglist_app.ui.theme.ShoppingListAppTheme
@@ -23,8 +34,8 @@ enum class ActivityLevel(val multiplier: Double) {
     // Appunti: Questo è un enum di associazione:
     //          Oltre a dichiarare i possibili valori, ne definisce per
     //          ognuno di essi altri valori associati.
-    SEDENTARY(1.2), LIGHT(1.375),
-    MODERATE(1.55), INTENSE(1.725),
+    Sedentary(1.2), Light(1.375),
+    Moderate(1.55), Intense(1.725),
 }
 
 data class ProfileInfo(
@@ -44,6 +55,8 @@ fun ProfileSetupScreen(
     onBack: () -> Unit = {},
 ) {
     val nameState = rememberTextFieldState()
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    var chosenActivityLevel: ActivityLevel? by rememberSaveable { mutableStateOf(null) }
     //TODO: Vedere come gestire user input per i vari tipi di dato
 
     Column(
@@ -73,10 +86,46 @@ fun ProfileSetupScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 NumberField(
-                    modifier = Modifier.fillMaxWidth(),
-                    label = "Age", validCondition = { num -> num in 14..100}
+                    modifier = Modifier.weight(1f),
+                    label = "Age", validCondition = { num -> num in 14..100 }
                 )
                 //TODO: Vedi dropdown menu per gli enums
+            }
+            Spacer(Modifier.size(12.dp))
+            Box(
+                modifier = Modifier.fillMaxWidth(0.75f)
+            ) {
+                Button(
+                    onClick = { expanded = !expanded },
+                    modifier = Modifier.align(Alignment.Center)
+                ) {
+//                Text(chosenActivityLevel?.name ?: "Activity level")
+                    Text("Activity level: " + (chosenActivityLevel?.name ?: "select one"))
+                    Icon(
+                        painter = when (expanded) {
+                            false -> painterResource(R.drawable.arrow_drop_down_rounded)
+                            true -> painterResource(R.drawable.arrow_drop_up_rounded)
+                        },
+                        contentDescription = "Choose an activity level",
+                        modifier = Modifier.size(30.dp)
+                    )
+                }
+                DropdownMenu(
+                    expanded = expanded,
+                    onDismissRequest = { expanded = false },
+//                    modifier = Modifier.fillMaxWidth(0.75f),
+                ) {
+                    ActivityLevel.entries.forEach {
+                        DropdownMenuItem(
+                            text = { Text(it.name) },
+                            onClick = {
+                                chosenActivityLevel = it
+                                expanded = false
+                            }
+                        )
+                    }
+
+                }
             }
         }
     }
