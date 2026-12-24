@@ -59,9 +59,12 @@ fun ProfileSetupScreen(
     onBack: () -> Unit = {},
 ) {
     val nameState = rememberTextFieldState()
+    var ageInput: Int? by rememberSaveable { mutableStateOf(null) }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var chosenActivityLevel: ActivityLevel? by rememberSaveable { mutableStateOf(null) }
     var chosenGender: String? by rememberSaveable { mutableStateOf(null) }
+    var heightInput: Int? by rememberSaveable { mutableStateOf(null) }
+    var weightInput: Int? by rememberSaveable { mutableStateOf(null) }
 
     Column(
         modifier = modifier,
@@ -90,21 +93,29 @@ fun ProfileSetupScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 NumberField(
+                    onValueChange = { num ->
+                        ageInput = num
+                    },
                     modifier = Modifier.weight(1f),
                     label = "Age", validCondition = { num -> num in 14..100 }
                 )
                 Row( // Layout ispirato da https://developer.android.com/develop/ui/compose/components/radio-button?hl=en#create-basic
-                    modifier = Modifier.weight(2f).selectableGroup().padding(horizontal = 20.dp),
+                    modifier = Modifier
+                        .weight(2f)
+                        .selectableGroup()
+                        .padding(horizontal = 20.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceEvenly
                 ) {
                     Text("Sex:", style = Typography.headlineSmall)
                     Row(
-                        modifier = Modifier.weight(1f).selectable(
-                            selected = chosenGender == "F",
-                            onClick = { chosenGender = "F" },
-                            role = Role.RadioButton,
-                        ),
+                        modifier = Modifier
+                            .weight(1f)
+                            .selectable(
+                                selected = chosenGender == "F",
+                                onClick = { chosenGender = "F" },
+                                role = Role.RadioButton,
+                            ),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center,
                     ) {
@@ -115,11 +126,13 @@ fun ProfileSetupScreen(
                         Text("F", style = Typography.titleLarge)
                     }
                     Row(
-                        modifier = Modifier.weight(1f).selectable(
-                            selected = chosenGender == "M",
-                            onClick = { chosenGender = "M" },
-                            role = Role.RadioButton,
-                        ),
+                        modifier = Modifier
+                            .weight(1f)
+                            .selectable(
+                                selected = chosenGender == "M",
+                                onClick = { chosenGender = "M" },
+                                role = Role.RadioButton,
+                            ),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center,
                     ) {
@@ -132,12 +145,37 @@ fun ProfileSetupScreen(
                 }
             }
             Spacer(Modifier.size(12.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(0.75f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                NumberField(
+                    onValueChange = { num ->
+                        heightInput = num
+                    },
+                    modifier = Modifier.weight(1f).padding(end = 10.dp),
+                    validCondition = { num -> num in 120..230 },
+                    label = "Height",
+                )
+                NumberField(
+                    onValueChange = { num ->
+                        weightInput = num
+                    },
+                    modifier = Modifier.weight(1f).padding(start = 10.dp),
+                    validCondition = { num -> num in 30..250 },
+                    label = "Weight",
+                )
+            }
+            Spacer(Modifier.size(12.dp))
             Box(
                 modifier = Modifier.fillMaxWidth(0.75f)
             ) {
                 Button(
                     onClick = { expanded = !expanded },
-                    modifier = Modifier.align(Alignment.Center)
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .fillMaxWidth()
                 ) {
 //                Text(chosenActivityLevel?.name ?: "Activity level")
                     Text("Activity level: " + (chosenActivityLevel?.name ?: "select one"))
@@ -163,9 +201,10 @@ fun ProfileSetupScreen(
                             }
                         )
                     }
-
                 }
             }
+
+
         }
     }
 }

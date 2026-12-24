@@ -100,6 +100,7 @@ fun TopBarPreview() {
 // Quindi faccio la mia cosa custom.
 @Composable
 fun NumberField(
+    onValueChange: (num: Int?) -> Unit,
     modifier: Modifier = Modifier,
     validCondition: (Int) -> Boolean = { _ -> true },
     label: String? = null
@@ -112,7 +113,10 @@ fun NumberField(
         modifier = modifier,
         value = fieldString,
         onValueChange = { input ->
-            if (input.all { it.isDigit() }) fieldString = input
+            if (input.all { it.isDigit() }) {
+                fieldString = input
+                onValueChange(input.toIntOrNull())
+            }
         },
         label = if (label != null) {
             { Text(label) }
@@ -129,6 +133,7 @@ fun NumberField(
 fun NumberFieldPreview() {
     ShoppingListAppTheme {
         NumberField(
+            onValueChange = {},
             modifier = Modifier.fillMaxWidth(),
             label = "Prova",
             validCondition = { num -> num in 14..100 }
