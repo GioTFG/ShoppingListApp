@@ -59,17 +59,36 @@ fun ProfileSetupScreen(
     modifier: Modifier = Modifier,
     onConfirmClick: (info: ProfileInfo) -> Unit = { _ -> },
     onBack: () -> Unit = {},
+    initialValues: ProfileInfo? = null
 ) {
     //TODO: Prendi valore iniziale da parametri perché se il profilo è in modifica vanno
     // auto-inseriti i valori correnti
-    val nameState = rememberTextFieldState()
-    var ageInput: String by rememberSaveable { mutableStateOf("") }
+    val nameState = rememberTextFieldState(initialValues?.name ?: "")
+    var ageInput: String by rememberSaveable {
+        mutableStateOf(
+            initialValues?.age?.toString() ?: ""
+        )
+    }
     var expanded by rememberSaveable { mutableStateOf(false) }
-    var chosenActivityLevel: ActivityLevel? by rememberSaveable { mutableStateOf(null) }
-    var chosenGender: Char? by rememberSaveable { mutableStateOf(null) }
-    var heightInput: String by rememberSaveable { mutableStateOf("") }
-    var weightInput: String by rememberSaveable { mutableStateOf("") }
-    var budgetInput: String by rememberSaveable { mutableStateOf("") }
+    var chosenActivityLevel: ActivityLevel? by rememberSaveable {
+        mutableStateOf(initialValues?.activityLevel)
+    }
+    var chosenGender: Char? by rememberSaveable { mutableStateOf(initialValues?.gender) }
+    var heightInput: String by rememberSaveable {
+        mutableStateOf(
+            initialValues?.height?.toString() ?: ""
+        )
+    }
+    var weightInput: String by rememberSaveable {
+        mutableStateOf(
+            initialValues?.weight?.toString() ?: ""
+        )
+    }
+    var budgetInput: String by rememberSaveable {
+        mutableStateOf(
+            (initialValues?.budget?.div(100.0))?.toString() ?: ""
+        )
+    }
 
     val ageInt = ageInput.toIntOrNull()
     val heightInt = heightInput.toIntOrNull()
@@ -295,6 +314,17 @@ fun ProfileSetupScreen(
 @Composable
 fun ProfileSetupScreenPreview() {
     ShoppingListAppTheme {
-        ProfileSetupScreen(modifier = Modifier.fillMaxSize())
+        ProfileSetupScreen(
+            modifier = Modifier.fillMaxSize(),
+            initialValues = ProfileInfo(
+                name = "Prova",
+                age = 33,
+                gender = 'F',
+                height = 200,
+                weight = 90,
+                activityLevel = ActivityLevel.Sedentary,
+                budget = 2000
+            )
+        )
     }
 }
