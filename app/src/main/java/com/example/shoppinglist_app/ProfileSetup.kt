@@ -101,7 +101,11 @@ fun ProfileSetupScreen(
     ) {
         TopBar(
             modifier = Modifier.fillMaxWidth(),
-            leftButton = IconButtonInfo(R.drawable.back_icon),
+            leftButton = IconButtonInfo(
+                R.drawable.back_icon,
+                onBack,
+                "Go back",
+            ),
             text = "Profile Setup"
         )
         Column(
