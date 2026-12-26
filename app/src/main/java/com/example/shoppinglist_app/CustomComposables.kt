@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -15,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldLabelScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.shoppinglist_app.ui.theme.ShoppingListAppTheme
@@ -100,31 +104,30 @@ fun TopBarPreview() {
 // Quindi faccio la mia cosa custom.
 @Composable
 fun NumberField(
-    onValueChange: (num: Int?) -> Unit,
+    value: String,
+    onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
     validCondition: (Int) -> Boolean = { _ -> true },
     label: String? = null
 
 ) {
-    var fieldString by rememberSaveable { mutableStateOf("") }
-    val fieldInt = fieldString.toIntOrNull()
+    val fieldInt = value.toIntOrNull()
 
     OutlinedTextField(
         modifier = modifier,
-        value = fieldString,
+        value = value,
         onValueChange = { input ->
             if (input.all { it.isDigit() }) {
-                fieldString = input
-                onValueChange(input.toIntOrNull())
+                onValueChange(input)
             }
         },
         label = if (label != null) {
             { Text(label) }
         } else null,
-        isError = fieldString.isNotEmpty() && !(fieldInt?.let(validCondition) ?: false),
-            // https://kotlinlang.org/docs/scope-functions.html#let
-            // Per usare ?. e ?:
-
+        isError = value.isNotEmpty() && !(fieldInt?.let(validCondition) ?: false),
+        // https://kotlinlang.org/docs/scope-functions.html#let
+        // Per usare ?. e ?:
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
     )
 }
 
@@ -132,8 +135,13 @@ fun NumberField(
 @Composable
 fun NumberFieldPreview() {
     ShoppingListAppTheme {
+        var value by rememberSaveable { mutableStateOf("") }
         NumberField(
-            onValueChange = {},
+            value = value,
+            onValueChange = { input ->
+                value = input
+
+            },
             modifier = Modifier.fillMaxWidth(),
             label = "Prova",
             validCondition = { num -> num in 14..100 }

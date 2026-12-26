@@ -63,13 +63,17 @@ fun ProfileSetupScreen(
     //TODO: Prendi valore iniziale da parametri perché se il profilo è in modifica vanno
     // auto-inseriti i valori correnti
     val nameState = rememberTextFieldState()
-    var ageInput: Int? by rememberSaveable { mutableStateOf(null) }
+    var ageInput: String by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var chosenActivityLevel: ActivityLevel? by rememberSaveable { mutableStateOf(null) }
     var chosenGender: Char? by rememberSaveable { mutableStateOf(null) }
-    var heightInput: Int? by rememberSaveable { mutableStateOf(null) }
-    var weightInput: Int? by rememberSaveable { mutableStateOf(null) }
+    var heightInput: String by rememberSaveable { mutableStateOf("") }
+    var weightInput: String by rememberSaveable { mutableStateOf("") }
     var budgetInput: String by rememberSaveable { mutableStateOf("") }
+
+    val ageInt = ageInput.toIntOrNull()
+    val heightInt = heightInput.toIntOrNull()
+    val weightInt = weightInput.toIntOrNull()
 
     Column(
         modifier = modifier,
@@ -98,6 +102,7 @@ fun ProfileSetupScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 NumberField(
+                    value = ageInput,
                     onValueChange = { num ->
                         ageInput = num
                     },
@@ -156,6 +161,7 @@ fun ProfileSetupScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 NumberField(
+                    value = heightInput,
                     onValueChange = { num ->
                         heightInput = num
                     },
@@ -166,6 +172,7 @@ fun ProfileSetupScreen(
                     label = "Height",
                 )
                 NumberField(
+                    value = weightInput,
                     onValueChange = { num ->
                         weightInput = num
                     },
@@ -241,10 +248,10 @@ fun ProfileSetupScreen(
                 Button(
                     onClick = {
                         nameState.edit { replace(0, length, "") }
-                        ageInput = null //TODO: Fixare i NumberField per farli resettare
+                        ageInput = ""
                         chosenGender = null
-                        heightInput = null
-                        weightInput = null
+                        heightInput = ""
+                        weightInput = ""
                         chosenActivityLevel = null
                         budgetInput = ""
                     },
@@ -256,20 +263,20 @@ fun ProfileSetupScreen(
                         onConfirmClick(
                             ProfileInfo(
                                 name = nameState.text.toString(),
-                                age = ageInput!!, // Garantito dall'enabled
+                                age = ageInt!!, // Garantito dall'enabled
                                 gender = chosenGender!!,
-                                height = heightInput!!,
-                                weight = weightInput!!,
+                                height = heightInt!!,
+                                weight = weightInt!!,
                                 activityLevel = chosenActivityLevel!!,
                                 budget = (budgetInput.toBigDecimal() * 100.toBigDecimal()).intValueExact()
                             )
                         )
                     },
                     enabled = nameState.text.isNotEmpty()
-                            && ageInput != null && ageInput in 14..100
+                            && ageInt != null && ageInt in 14..100
                             && chosenGender != null
-                            && heightInput != null && heightInput in 120..230
-                            && weightInput != null && weightInput in 30..250
+                            && heightInt != null && heightInt in 120..230
+                            && weightInt != null && weightInt in 30..250
                             && chosenActivityLevel != null
                             && budgetInput.isNotEmpty()
                             && budgetInput.replace(',', '.')
