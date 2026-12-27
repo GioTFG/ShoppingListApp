@@ -1,0 +1,48 @@
+package com.example.shoppinglist_app
+
+import java.time.LocalDate
+
+enum class ActivityLevel(val multiplier: Double) {
+    // Appunti: Questo è un enum di associazione:
+    //          Oltre a dichiarare i possibili valori, ne definisce per
+    //          ognuno di essi altri valori associati.
+    Sedentary(1.2), Light(1.375),
+    Moderate(1.55), Intense(1.725),
+}
+
+data class ProfileInfo(
+    val name: String,
+    val age: Int,
+    val gender: Char,
+    val height: Int, // In cm
+    val weight: Int, // In kg
+    val activityLevel: ActivityLevel,
+    val budget: Int, // In centesimi di euro
+)
+
+data class Product(
+    val barcode: Int,
+    val name: String? = null,
+    val brand: String? = null,
+    val gramsPerPackage: Int? = null,   // Contenuto totale della confezione in grammi
+    val gramsPerPortion: Int? = null,   // Usato per avere dei valori preimpostati all'aggiunta di prodotti come consumati nel diario
+    val kcalPer100g: Double? = null,
+    val proteinPer100g: Double? = null,
+    val fatsPer100g: Double? = null,
+    val carbsPer100g: Double? = null,   //
+    val lastUpdate: String? = null,     // Data e ora scritta come ISO-8601
+)
+
+data class ProductConsumation(
+    val product: Product,
+    val grams: Int,
+)
+
+data class DayDiary(
+    val date: LocalDate,
+    val kcalRequires: Int,
+    val breakfastProducts: List<ProductConsumation> = listOf(),
+    val lunchProducts: List<ProductConsumation> = listOf(),
+    val dinnerProducts: List<ProductConsumation> = listOf(),
+    val breakProducts: List<ProductConsumation> = listOf(),
+)

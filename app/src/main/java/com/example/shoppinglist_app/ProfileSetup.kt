@@ -36,23 +36,7 @@ import androidx.compose.ui.unit.dp
 import com.example.shoppinglist_app.ui.theme.ShoppingListAppTheme
 import com.example.shoppinglist_app.ui.theme.Typography
 
-enum class ActivityLevel(val multiplier: Double) {
-    // Appunti: Questo è un enum di associazione:
-    //          Oltre a dichiarare i possibili valori, ne definisce per
-    //          ognuno di essi altri valori associati.
-    Sedentary(1.2), Light(1.375),
-    Moderate(1.55), Intense(1.725),
-}
 
-data class ProfileInfo(
-    val name: String,
-    val age: Int,
-    val gender: Char,
-    val height: Int, // In cm
-    val weight: Int, // In kg
-    val activityLevel: ActivityLevel,
-    val budget: Int, // In centesimi di euro
-)
 
 @Composable
 fun ProfileSetupScreen(
