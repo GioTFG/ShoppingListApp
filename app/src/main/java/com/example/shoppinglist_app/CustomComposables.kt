@@ -155,7 +155,8 @@ fun ConsumedProductCard(
     onClick: (() -> Unit)? = null,
 ) {
     Card(
-        modifier = modifier
+        modifier = modifier,
+        onClick = onClick ?: {}
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp),

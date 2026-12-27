@@ -1,5 +1,6 @@
 package com.example.shoppinglist_app
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -128,6 +129,7 @@ fun DailyDiaryScreen(
                                 ConsumedProductCard(
                                     it,
                                     modifier = Modifier.width(250.dp),
+                                    onClick = { onFoodClick(it) },
                                 )
                                 Spacer(Modifier.size(12.dp))
                             }
@@ -153,6 +155,7 @@ fun DailyDiaryScreen(
                                 ConsumedProductCard(
                                     it,
                                     modifier = Modifier.width(250.dp),
+                                    onClick = { onFoodClick(it) },
                                 )
                                 Spacer(Modifier.size(12.dp))
                             }
@@ -178,6 +181,7 @@ fun DailyDiaryScreen(
                                 ConsumedProductCard(
                                     it,
                                     modifier = Modifier.width(250.dp),
+                                    onClick = { onFoodClick(it) },
                                 )
                                 Spacer(Modifier.size(12.dp))
                             }
@@ -203,6 +207,7 @@ fun DailyDiaryScreen(
                                 ConsumedProductCard(
                                     it,
                                     modifier = Modifier.width(200.dp),
+                                    onClick = { onFoodClick(it) },
                                 )
                                 Spacer(Modifier.size(12.dp))
                             }
@@ -288,7 +293,9 @@ fun AddSomethingCard(
         onClick = onClick ?: {}
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp)
         ) {
             Icon(
                 painterResource(R.drawable.add_icon),
@@ -354,6 +361,12 @@ fun DailyDiaryScreenPreview() {
                 )
             ),
             isToday = true,
+            onFoodClick = {
+                Log.d("GIO", "On food click run")
+            },
+            onFoodAdd = {
+                Log.d("GIO", "On food add run")
+            }
         )
     }
 }
