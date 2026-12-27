@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -112,13 +114,79 @@ fun DailyDiaryScreen(
                         style = Typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
+                    Spacer(Modifier.size(12.dp))
                     LazyRow(
                         modifier = Modifier
                             .fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Start,
                     ) {
-
+                        items(dayDiary.breakfastProducts) {
+                            ConsumedProductCard(it,
+                                modifier = Modifier.width(200.dp),
+                            )
+                            Spacer(Modifier.size(12.dp))
+                        }
+                    }
+                    Spacer(Modifier.size(32.dp))
+                    Text(
+                        "Lunch (${dayDiary.lunchTotalKcal}/${dayDiary.kcalRequired * 0.35})",
+                        style = Typography.headlineSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(Modifier.size(12.dp))
+                    LazyRow(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Start,
+                    ) {
+                        items(dayDiary.lunchProducts) { //TODO: Gestisci spazio vuoto
+                            ConsumedProductCard(it,
+                                modifier = Modifier.width(200.dp),
+                            )
+                            Spacer(Modifier.size(12.dp))
+                        }
+                    }
+                    Spacer(Modifier.size(32.dp))
+                    Text(
+                        "Dinner (${dayDiary.dinnerTotalKcal}/${dayDiary.kcalRequired * 0.30})",
+                        style = Typography.headlineSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(Modifier.size(12.dp))
+                    LazyRow(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Start,
+                    ) {
+                        items(dayDiary.dinnerProducts) {
+                            ConsumedProductCard(it,
+                                modifier = Modifier.width(200.dp),
+                            )
+                            Spacer(Modifier.size(12.dp))
+                        }
+                    }
+                    Spacer(Modifier.size(32.dp))
+                    Text(
+                        "Breaks (${dayDiary.breakTotalKcal}/${dayDiary.kcalRequired * 0.10})",
+                        style = Typography.headlineSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(Modifier.size(12.dp))
+                    LazyRow(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Start,
+                    ) {
+                        items(dayDiary.breakProducts) {
+                            ConsumedProductCard(it,
+                                modifier = Modifier.width(200.dp),
+                            )
+                            Spacer(Modifier.size(12.dp))
+                        }
                     }
                 }
 
@@ -197,6 +265,22 @@ fun DailyDiaryScreenPreview() {
                 date = LocalDate.of(2026, 12, 27),
                 kcalRequired = 2000.0,
                 breakfastProducts = listOf(
+                    ProductConsumation(
+                        product = Product(
+                            barcode = 10001,
+                            kcalPer100g = 200.0, proteinPer100g = 10.0, carbsPer100g = 50.0,
+                            fatsPer100g = 2.0,
+                        ),
+                        grams = 200,
+                    ),
+                    ProductConsumation(
+                        product = Product(
+                            barcode = 10001,
+                            kcalPer100g = 200.0, proteinPer100g = 10.0, carbsPer100g = 50.0,
+                            fatsPer100g = 2.0,
+                        ),
+                        grams = 200,
+                    ),
                     ProductConsumation(
                         product = Product(
                             barcode = 10001,

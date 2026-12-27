@@ -1,5 +1,6 @@
 package com.example.shoppinglist_app
 
+import androidx.annotation.DrawableRes
 import java.time.LocalDate
 
 enum class ActivityLevel(val multiplier: Double) {
@@ -32,6 +33,9 @@ data class Product(
     val fatsPer100g: Double? = null,
     val carbsPer100g: Double? = null,   //
     val lastUpdate: String? = null,     // Data e ora scritta come ISO-8601
+
+    @param:DrawableRes val imageId: Int? = null, // Non so se implemento le immagini (consumo di
+                                                // memoria di archiviazione e tante richieste API)
 )
 
 data class ProductConsumation(

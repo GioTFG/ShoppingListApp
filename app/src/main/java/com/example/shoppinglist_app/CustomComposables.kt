@@ -1,12 +1,18 @@
 package com.example.shoppinglist_app
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -138,6 +144,66 @@ fun NumberFieldPreview() {
             modifier = Modifier.fillMaxWidth(),
             label = "Prova",
             validCondition = { num -> num in 14..100 }
+        )
+    }
+}
+
+@Composable
+fun ConsumedProductCard(
+    consumedProduct: ProductConsumation,
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+) {
+    Card(
+        modifier = modifier
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            if (consumedProduct.product.imageId != null)
+                Image(
+                    painterResource(consumedProduct.product.imageId),
+                    contentDescription = null,
+                    modifier = Modifier.size(50.dp)
+                )
+            Column(
+                modifier = Modifier,
+                verticalArrangement = Arrangement.SpaceBetween,
+                horizontalAlignment = Alignment.Start,
+            ) {
+                if (consumedProduct.product.name == null) Text("Barcode:", style = Typography.labelLarge)
+                Text(
+                    text = consumedProduct.product.name ?: consumedProduct.product.barcode.toString(),
+                    style = Typography.titleLarge,
+                    modifier = Modifier,
+                )
+            }
+            Column(
+                modifier = Modifier.padding(vertical = 5.dp),
+                verticalArrangement = Arrangement.SpaceBetween,
+                horizontalAlignment = Alignment.End,
+            ) {
+                Text("${consumedProduct.grams} g")
+                Text("${consumedProduct.totalKcal} kcal")
+            }
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ConsumedProductCardPreview() {
+    ShoppingListAppTheme {
+        ConsumedProductCard(
+            ProductConsumation(
+                product = Product(
+                    barcode = 10010, name = "Cereali wow",
+                    kcalPer100g = 150.0, // imageId = R.drawable.recipe_icon
+                ), grams = 100
+            ),
+//            modifier = Modifier.fillMaxSize()
         )
     }
 }
