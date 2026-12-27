@@ -4,20 +4,28 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.shoppinglist_app.ui.theme.ShoppingListAppTheme
+import com.example.shoppinglist_app.ui.theme.Typography
 import java.time.LocalDate
 
 @Composable
@@ -42,8 +50,11 @@ fun DailyDiaryScreen(
         TopBar(
             modifier = Modifier.fillMaxWidth(),
             leftButton = when (isToday) {
-                false -> IconButtonInfo(R.drawable.back_icon, onBack,
-                    "Go back")
+                false -> IconButtonInfo(
+                    R.drawable.back_icon, onBack,
+                    "Go back"
+                )
+
                 true -> null
             },
             text = when (isToday) {
@@ -56,60 +67,121 @@ fun DailyDiaryScreen(
                     onClick = onProfileClick,
                     contentDescription = "Go to your profile"
                 )
+
                 false -> null
             }
         )
         Box(
-            modifier = Modifier.fillMaxSize().padding(10.dp),
+            modifier = Modifier
+                .fillMaxSize(),
+//                .padding(10.dp),
             contentAlignment = Alignment.Center,
         ) {
             Column(
                 modifier = Modifier
-                    .align(Alignment.BottomEnd),
-                verticalArrangement = Arrangement.SpaceBetween,
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                IconButton(
-                    onClick = onRecipeClick,
-                    modifier = Modifier.size(50.dp)
-                ) { Icon(
-                    painter = painterResource(R.drawable.recipe_icon),
-                    contentDescription = "Go to recipe AI",
+                Text("Today's calories", style = Typography.headlineMedium)
+                Text(
+                    "${dayDiary.kcalConsumed}/${dayDiary.kcalRequired} kcal",
+                    style = Typography.headlineLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = when {
+                        dayDiary.kcalConsumed < dayDiary.kcalRequired / 3 ->
+                            MaterialTheme.colorScheme.error
+                        dayDiary.kcalConsumed < dayDiary.kcalRequired * 2 / 3 ->
+                            Color(255, 235, 59)
+                        dayDiary.kcalConsumed < dayDiary.kcalRequired ->
+                            Color(173, 255, 59)
+                        else -> Color.Green //TODO: Vedere se c'è un modo migliore per gestire i colori
+                    }
+                )
+                Spacer(Modifier.size(64.dp))
+                Column(
                     modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 10.dp),
+                    verticalArrangement = Arrangement.Top,
+                    horizontalAlignment = Alignment.Start,
+                ) {
+                    Text(
+                        "Breakfast (${dayDiary.breakfastTotalKcal}/${dayDiary.kcalRequired * 0.25})",
+                        style = Typography.headlineSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    LazyRow(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Start,
+                    ) {
+
+                    }
+                }
+
+            }
+            if (isToday) {
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .fillMaxHeight(0.33f)
+                        .padding(10.dp),
+                    verticalArrangement = Arrangement.SpaceBetween,
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    IconButton(
+                        onClick = onRecipeClick,
+                        modifier = Modifier.size(50.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.recipe_icon),
+                            contentDescription = "Go to recipe AI",
+                            modifier = Modifier
 //                        .size(50.dp)
-                        .background(MaterialTheme.colorScheme.secondaryContainer)
-                        .padding(5.dp),
-                ) }
-                IconButton(
-                    onClick = onShoppingClick,
-                    modifier = Modifier.size(50.dp)
-                ) { Icon(
-                    painter = painterResource(R.drawable.cart_icon),
-                    contentDescription = "Go to shopping list",
-                    modifier = Modifier
-                        .background(MaterialTheme.colorScheme.secondaryContainer)
-                        .padding(5.dp),
-                ) }
-                IconButton(
-                    onClick = onHistoryClick,
-                    modifier = Modifier.size(50.dp)
-                ) { Icon(
-                    painter = painterResource(R.drawable.calendar_icon),
-                    contentDescription = "Go to diary history",
-                    modifier = Modifier
-                        .background(MaterialTheme.colorScheme.secondaryContainer)
-                        .padding(5.dp),
-                ) }
-                IconButton(
-                    onClick = onFoodAdd,
-                    modifier = Modifier.size(50.dp)
-                ) { Icon(
-                    painter = painterResource(R.drawable.add_icon),
-                    contentDescription = "Add product to diary",
-                    modifier = Modifier
-                        .background(MaterialTheme.colorScheme.secondaryContainer)
-                        .padding(5.dp),
-                ) }
+                                .background(MaterialTheme.colorScheme.secondaryContainer)
+                                .padding(5.dp),
+                        )
+                    }
+                    IconButton(
+                        onClick = onShoppingClick,
+                        modifier = Modifier.size(50.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.cart_icon),
+                            contentDescription = "Go to shopping list",
+                            modifier = Modifier
+                                .background(MaterialTheme.colorScheme.secondaryContainer)
+                                .padding(5.dp),
+                        )
+                    }
+                    IconButton(
+                        onClick = onHistoryClick,
+                        modifier = Modifier.size(50.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.calendar_icon),
+                            contentDescription = "Go to diary history",
+                            modifier = Modifier
+                                .background(MaterialTheme.colorScheme.secondaryContainer)
+                                .padding(5.dp),
+                        )
+                    }
+                    IconButton(
+                        onClick = onFoodAdd,
+                        modifier = Modifier.size(50.dp)
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.add_icon),
+                            contentDescription = "Add product to diary",
+                            modifier = Modifier
+                                .background(MaterialTheme.colorScheme.secondaryContainer)
+                                .padding(5.dp),
+                        )
+                    }
+                }
             }
         }
     }
@@ -123,7 +195,7 @@ fun DailyDiaryScreenPreview() {
             modifier = Modifier.fillMaxSize(),
             dayDiary = DayDiary(
                 date = LocalDate.of(2026, 12, 27),
-                kcalRequires = 2000,
+                kcalRequired = 2000.0,
                 breakfastProducts = listOf(
                     ProductConsumation(
                         product = Product(
@@ -135,7 +207,7 @@ fun DailyDiaryScreenPreview() {
                     )
                 )
             ),
-//            isToday = true,
+            isToday = true,
         )
     }
 }

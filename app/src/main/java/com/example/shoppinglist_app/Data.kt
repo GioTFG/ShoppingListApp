@@ -22,11 +22,12 @@ data class ProfileInfo(
 
 data class Product(
     val barcode: Int,
+    val kcalPer100g: Double,            // Deve averlo per il calcolo, al massimo chiede all'utente
+                                        // se l'equivalente ottenuto dall'API è nullo
     val name: String? = null,
     val brand: String? = null,
     val gramsPerPackage: Int? = null,   // Contenuto totale della confezione in grammi
     val gramsPerPortion: Int? = null,   // Usato per avere dei valori preimpostati all'aggiunta di prodotti come consumati nel diario
-    val kcalPer100g: Double? = null,
     val proteinPer100g: Double? = null,
     val fatsPer100g: Double? = null,
     val carbsPer100g: Double? = null,   //
@@ -36,13 +37,23 @@ data class Product(
 data class ProductConsumation(
     val product: Product,
     val grams: Int,
-)
+) {
+    val totalKcal: Double = grams * product.kcalPer100g / 100
+}
 
 data class DayDiary(
     val date: LocalDate,
-    val kcalRequires: Int,
+    val kcalRequired: Double,
     val breakfastProducts: List<ProductConsumation> = listOf(),
     val lunchProducts: List<ProductConsumation> = listOf(),
     val dinnerProducts: List<ProductConsumation> = listOf(),
     val breakProducts: List<ProductConsumation> = listOf(),
-)
+) {
+    val breakfastTotalKcal: Double  = breakfastProducts.sumOf { it.totalKcal }
+
+    val lunchTotalKcal: Double      = lunchProducts.sumOf { it.totalKcal }
+    val dinnerTotalKcal: Double     = dinnerProducts.sumOf { it.totalKcal }
+    val breakTotalKcal: Double      = breakProducts.sumOf { it.totalKcal }
+    val kcalConsumed: Double =
+        breakfastTotalKcal + lunchTotalKcal + dinnerTotalKcal + breakTotalKcal
+}
