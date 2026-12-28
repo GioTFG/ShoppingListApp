@@ -25,17 +25,26 @@ data class Product(
     val barcode: Int,
     val kcalPer100g: Double,            // Deve averlo per il calcolo, al massimo chiede all'utente
                                         // se l'equivalente ottenuto dall'API è nullo
+    val areKcalUserInput: Boolean = false,
     val name: String? = null,
     val brand: String? = null,
     val gramsPerPackage: Int? = null,   // Contenuto totale della confezione in grammi
     val gramsPerPortion: Int? = null,   // Usato per avere dei valori preimpostati all'aggiunta di prodotti come consumati nel diario
     val proteinPer100g: Double? = null,
+    val areProteinUserInput: Boolean = false,
     val fatsPer100g: Double? = null,
-    val carbsPer100g: Double? = null,   //
+    val areFatsUserInput: Boolean = false,
+    val carbsPer100g: Double? = null,
+    val areCarbsUserInput: Boolean = false,
     val lastUpdate: String? = null,     // Data e ora scritta come ISO-8601
 
     @param:DrawableRes val imageId: Int? = null, // Non so se implemento le immagini (consumo di
                                                 // memoria di archiviazione e tante richieste API)
+
+    /*TODO: DATI CHE SERVIRANNO NEL BACKEND
+    val lastUsed: String? = null,       // Data e ora dell'ultima volta in cui è stato cercato/usato
+                                        // in un diario o in una lista della spesa
+    */
 )
 
 data class ProductConsumation(
