@@ -372,10 +372,10 @@ fun DailyDiaryScreenPreview() {
             ),
             isToday = true,
             onFoodClick = {
-                Log.d("GIO", "On food click run")
+                Log.d(DEBUG_TAG, "On food click run")
             },
             onFoodAdd = {
-                Log.d("GIO", "On food add run")
+                Log.d(DEBUG_TAG, "On food add run")
             }
         )
     }

@@ -3,6 +3,8 @@ package com.example.shoppinglist_app
 import androidx.annotation.DrawableRes
 import java.time.LocalDate
 
+const val DEBUG_TAG = "GIO"
+
 enum class ActivityLevel(val multiplier: Double) {
     // Appunti: Questo è un enum di associazione:
     //          Oltre a dichiarare i possibili valori, ne definisce per
