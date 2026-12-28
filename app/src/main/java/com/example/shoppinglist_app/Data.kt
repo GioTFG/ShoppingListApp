@@ -13,6 +13,11 @@ enum class ActivityLevel(val multiplier: Double) {
     Moderate(1.55), Intense(1.725),
 }
 
+//TODO: Aggiungi email qui, mentre l'username se lo passano per parametro i vari composable
+//      ProfileSetup deve aggiungere il campo per modificare l'email
+//      ProfileInfo deve mostrare l'email
+//      ProfileSetup deve mostrare "now editing profile for [username]"...
+//TODO: Vedi per dato del contatto del nutrizionista (???)
 data class ProfileInfo(
     val name: String,
     val age: Int,
