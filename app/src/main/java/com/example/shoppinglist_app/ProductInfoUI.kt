@@ -12,7 +12,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -34,9 +36,10 @@ fun ProductInfo(
     onEdit: (newData: Product) -> Unit = {},
     onDelete: () -> Unit = {},
     onBack: () -> Unit = {},
+    confirmButtonInfo: IconButtonInfo? = null,
 ) {
     Column(
-        modifier = modifier,
+        modifier = modifier.padding(10.dp),
         verticalArrangement = Arrangement.Top,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -97,7 +100,7 @@ fun ProductInfo(
                 .fillMaxWidth()
                 .padding(10.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             ActionButton(
                 R.drawable.edit_icon, "Edit", modifier = Modifier.weight(1f),
@@ -112,6 +115,12 @@ fun ProductInfo(
                 onClick = onBack
             )
         }
+        if (confirmButtonInfo != null)
+            ActionButton(
+                confirmButtonInfo.resId, label = confirmButtonInfo.contentDescription ?: "",
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp),
+                onClick = confirmButtonInfo.onClick ?: {}
+            )
     }
 }
 
@@ -158,7 +167,11 @@ fun ActionButton(
 ) {
     TextButton(
         onClick = onClick,
-        modifier = modifier
+        modifier = modifier,
+        colors = ButtonDefaults.textButtonColors(
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        )
     ) {
         Icon(
             painterResource(icon), contentDescription = null,
@@ -186,6 +199,10 @@ fun ProductInfoPreview() {
             onEdit = { Log.d(DEBUG_TAG, "onEdit run") },
             onBack = { Log.d(DEBUG_TAG, "onBack run") },
             onDelete = { Log.d(DEBUG_TAG, "onDelete run") },
+            confirmButtonInfo = IconButtonInfo(
+                resId = R.drawable.confirm_icon, onClick = { Log.d(DEBUG_TAG, "onConfirm run") },
+                contentDescription = "Confirm"
+            )
         )
     }
 }
