@@ -90,20 +90,30 @@ fun DailyDiaryScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text("Today's calories", style = Typography.headlineMedium)
+
+                val kcalColor = when {
+                    dayDiary.kcalConsumed < dayDiary.kcalRequired * 0.75 ->
+                        Color(255, 235, 59)
+
+                    dayDiary.kcalConsumed <= dayDiary.kcalRequired ->
+                        Color(50, 200, 50)
+
+                    else -> MaterialTheme.colorScheme.error //TODO: Vedere se c'è un modo migliore per gestire i colori
+                }
+
                 Text(
                     "${dayDiary.kcalConsumed}/${dayDiary.kcalRequired} kcal",
                     style = Typography.headlineLarge,
                     fontWeight = FontWeight.Bold,
-                    color = when {
-                        dayDiary.kcalConsumed < dayDiary.kcalRequired * 0.75 ->
-                            Color(255, 235, 59)
-
-                        dayDiary.kcalConsumed <= dayDiary.kcalRequired ->
-                            Color.Green
-
-                        else -> MaterialTheme.colorScheme.error //TODO: Vedere se c'è un modo migliore per gestire i colori
-                    }
+                    color = kcalColor,
                 )
+                if (dayDiary.kcalRequired > dayDiary.kcalConsumed)
+                    Text(
+                        "(${dayDiary.kcalRequired - dayDiary.kcalConsumed} kcal remaining)",
+                        style = Typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = kcalColor,
+                    )
                 Spacer(Modifier.size(64.dp))
                 Column(
                     modifier = Modifier
@@ -113,7 +123,7 @@ fun DailyDiaryScreen(
                     horizontalAlignment = Alignment.Start,
                 ) {
                     Text(
-                        "Breakfast (${dayDiary.breakfastTotalKcal}/${dayDiary.kcalRequired * 0.25})",
+                        "Breakfast (${dayDiary.breakfastTotalKcal}/${dayDiary.kcalRequired * 0.25} kcal)",
                         style = Typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -139,7 +149,7 @@ fun DailyDiaryScreen(
                     }
                     Spacer(Modifier.size(32.dp))
                     Text(
-                        "Lunch (${dayDiary.lunchTotalKcal}/${dayDiary.kcalRequired * 0.35})",
+                        "Lunch (${dayDiary.lunchTotalKcal}/${dayDiary.kcalRequired * 0.35} kcal)",
                         style = Typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -165,7 +175,7 @@ fun DailyDiaryScreen(
                     }
                     Spacer(Modifier.size(32.dp))
                     Text(
-                        "Dinner (${dayDiary.dinnerTotalKcal}/${dayDiary.kcalRequired * 0.30})",
+                        "Dinner (${dayDiary.dinnerTotalKcal}/${dayDiary.kcalRequired * 0.30} kcal)",
                         style = Typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -191,7 +201,7 @@ fun DailyDiaryScreen(
                     }
                     Spacer(Modifier.size(32.dp))
                     Text(
-                        "Breaks (${dayDiary.breakTotalKcal}/${dayDiary.kcalRequired * 0.10})",
+                        "Breaks (${dayDiary.breakTotalKcal}/${dayDiary.kcalRequired * 0.10} kcal)",
                         style = Typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
