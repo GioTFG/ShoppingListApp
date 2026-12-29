@@ -77,3 +77,13 @@ data class DayDiary(
     val kcalConsumed: Double =
         breakfastTotalKcal + lunchTotalKcal + dinnerTotalKcal + breakTotalKcal
 }
+
+data class ShoppingListEntry(
+    val product: Product,
+    val number: Int,            // Numero di confezioni
+)
+
+data class ShoppingList(
+    val list: List<ShoppingListEntry>,
+    val date: LocalDate? = null,   // Se è nulla, è quella ancora aperta
+)
