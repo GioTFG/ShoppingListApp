@@ -2,6 +2,7 @@ package com.example.shoppinglist_app
 
 import androidx.annotation.DrawableRes
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 
 const val DEBUG_TAG = "GIO"
 
@@ -31,7 +32,7 @@ data class ProfileInfo(
 data class Product(
     val barcode: Int,
     val kcalPer100g: Double,            // Deve averlo per il calcolo, al massimo chiede all'utente
-                                        // se l'equivalente ottenuto dall'API è nullo
+    // se l'equivalente ottenuto dall'API è nullo
     val areKcalUserInput: Boolean = false,
     val name: String? = null,
     val brand: String? = null,
@@ -46,7 +47,7 @@ data class Product(
     val lastUpdate: String? = null,     // Data e ora scritta come ISO-8601
 
     @param:DrawableRes val imageId: Int? = null, // Non so se implemento le immagini (consumo di
-                                                // memoria di archiviazione e tante richieste API)
+    // memoria di archiviazione e tante richieste API)
 
     /*TODO: DATI CHE SERVIRANNO NEL BACKEND
     val lastUsed: String? = null,       // Data e ora dell'ultima volta in cui è stato cercato/usato
@@ -69,21 +70,45 @@ data class DayDiary(
     val dinnerProducts: List<ProductConsumation> = listOf(),
     val breakProducts: List<ProductConsumation> = listOf(),
 ) {
-    val breakfastTotalKcal: Double  = breakfastProducts.sumOf { it.totalKcal }
+    val breakfastTotalKcal: Double = breakfastProducts.sumOf { it.totalKcal }
 
-    val lunchTotalKcal: Double      = lunchProducts.sumOf { it.totalKcal }
-    val dinnerTotalKcal: Double     = dinnerProducts.sumOf { it.totalKcal }
-    val breakTotalKcal: Double      = breakProducts.sumOf { it.totalKcal }
+    val lunchTotalKcal: Double = lunchProducts.sumOf { it.totalKcal }
+    val dinnerTotalKcal: Double = dinnerProducts.sumOf { it.totalKcal }
+    val breakTotalKcal: Double = breakProducts.sumOf { it.totalKcal }
     val kcalConsumed: Double =
         breakfastTotalKcal + lunchTotalKcal + dinnerTotalKcal + breakTotalKcal
 }
 
 data class ShoppingListEntry(
     val product: Product,
-    val number: Int,            // Numero di confezioni
+    val number: Int,                    // Numero di confezioni
+    val pricePerProduct: Int? = null,   // In centesimi, se nullo è perché la lista della spesa ancora non è in checkout
 )
+
+enum class ShoppingListState { PLANNED, ACTIVE, CONFIRMED }
 
 data class ShoppingList(
     val list: List<ShoppingListEntry>,
     val date: LocalDate? = null,   // Se è nulla, è quella ancora aperta
-)
+    val status: ShoppingListState = ShoppingListState.PLANNED
+) {
+    fun totalPrice(): Int = list.sumOf { (it.pricePerProduct ?: 0) * it.number }
+    fun totalPriceAsString(): String = "%.2f€".format(totalPrice() / 100.0)
+
+    fun getDateAsString(): String = when (status) {
+        ShoppingListState.ACTIVE -> "N/A"
+        ShoppingListState.PLANNED -> "N/A"
+        ShoppingListState.CONFIRMED -> when (date) {
+            null -> "Impossible state: confirmed but date unavailable"
+            else -> date.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
+        }
+    }
+
+    fun isAPriceMissing(): Boolean = list.any { it.pricePerProduct == null }
+
+    fun getName(): String = when (status) {
+        ShoppingListState.PLANNED -> "Planned"
+        ShoppingListState.ACTIVE -> "Currently active"
+        ShoppingListState.CONFIRMED -> getDateAsString()
+    }
+}
