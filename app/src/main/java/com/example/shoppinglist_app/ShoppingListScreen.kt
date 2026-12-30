@@ -106,18 +106,20 @@ fun ShoppingListScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 horizontalAlignment = Alignment.Start
             ) {
-                IconButton(
-                    onClick = onCheckoutClick, colors = IconButtonDefaults.iconButtonColors(
-                        containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                    ),
-                    modifier = Modifier
-                        .size(50.dp)
-                ) {
-                    Icon(
-                        painterResource(R.drawable.confirm_icon),
-                        contentDescription = "Checkout the current shopping list",
-                        modifier = Modifier.padding(3.dp)
-                    )
+                if (isCurrent) {
+                    IconButton(
+                        onClick = onCheckoutClick, colors = IconButtonDefaults.iconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
+                        ),
+                        modifier = Modifier
+                            .size(50.dp)
+                    ) {
+                        Icon(
+                            painterResource(R.drawable.confirm_icon),
+                            contentDescription = "Checkout the current shopping list",
+                            modifier = Modifier.padding(3.dp)
+                        )
+                    }
                 }
             }
         }
