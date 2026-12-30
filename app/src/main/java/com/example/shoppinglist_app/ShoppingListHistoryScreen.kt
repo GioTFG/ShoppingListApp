@@ -105,7 +105,6 @@ fun ShoppingListCard(
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
 ) {
-    val date = shoppingList.date
     Card(
         modifier = modifier,
         onClick = onClick,
@@ -169,10 +168,10 @@ fun ShoppingListCard(
 @Preview(showBackground = true)
 @Composable
 fun ShoppingListHistoryScreenPreview() {
-    ShoppingListAppTheme() {
+    ShoppingListAppTheme {
         ShoppingListHistoryScreen(
             shoppingListHistory = shoppingLists,
-            budget = 1000, currentMonth = 12,
+            budget = 10000, currentMonth = 12,
             onBack = { Log.d(DEBUG_TAG, "onBack run") },
             onListClick = {
                 Log.d(DEBUG_TAG, "onListClick run for ${it.date ?: "current"} list")
