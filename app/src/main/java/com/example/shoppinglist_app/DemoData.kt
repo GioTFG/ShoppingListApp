@@ -15,13 +15,15 @@ val products: List<Product> = listOf(
         kcalPer100g = 250.0, lastUpdate = "2026-12-30T11:28Z"),
     Product(barcode = 10013, name = "Olè", brand = "Nonloso",
         kcalPer100g = 50.0, gramsPerPackage = 50),
+    Product(barcode = 10014, name = "Cerali buonissimissimissimissimissimi", brand = "Marca lunga lunga lunga",
+        kcalPer100g = 500.0, gramsPerPackage = 1000),
 )
 
 val shoppingLists: List<ShoppingList> = listOf(
     ShoppingList(
         list = listOf(
-            ShoppingListEntry(products[0], 3, 200),
-            ShoppingListEntry(products[3], 1, 150),
+            ShoppingListEntry(products[0], 3),
+            ShoppingListEntry(products[3], 1),
         )
     ),
     ShoppingList(
@@ -42,7 +44,8 @@ val shoppingLists: List<ShoppingList> = listOf(
             ShoppingListEntry(products[0], 2, 200),
             ShoppingListEntry(products[1], 3, 499),
             ShoppingListEntry(products[2], 4, 49),
-            ShoppingListEntry(products[3], 5, 99)
+            ShoppingListEntry(products[3], 5, 99),
+            ShoppingListEntry(products[4], 10, 899),
         ), date = LocalDate.of(2026, 12, 8),
         status = ShoppingListState.CONFIRMED
     ),
